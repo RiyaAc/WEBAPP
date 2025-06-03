@@ -21,13 +21,20 @@ steps:
   inputs:
     restoreSolution: '$(solution)'
 
-- task: DotNetCoreCLI@2
-  displayName: Build
-  inputs:
-    command: build
-    projects: '**/*.sln'
+
+ # displayName: Build
+ # inputs:
+ ##  projects: '**/*.sln'
     #  projects: '**/*.csproj'
-    arguments: '--configuration $(buildConfiguration)'
+   # arguments: '--configuration $(buildConfiguration)'
+
+- task: VSBuild@1
+  displayName: 'Build solution using MSBuild'
+  inputs:
+    solution: '**/*.sln'
+    msbuildArchitecture: 'x64'
+    configuration: '$(buildConfiguration)'
+
 
 - task: DotNetCoreCLI@2
   inputs:
