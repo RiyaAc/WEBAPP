@@ -26,6 +26,7 @@ steps:
   inputs:
     command: build
     projects: '**/*.sln'
+    #  projects: '**/*.csproj'
     arguments: '--configuration $(buildConfiguration)'
 
 - task: DotNetCoreCLI@2
