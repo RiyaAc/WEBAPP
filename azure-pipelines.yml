@@ -51,4 +51,13 @@ steps:
   inputs:
     command: test
     projects: 'aspnet-get-started.csproj'
-    arguments: '--configuration $(BuildConfiguration) --output $(Build.ArtifactStagingDirectory)'
+    #arguments: '--configuration $(BuildConfiguration) --output $(Build.ArtifactStagingDirectory)'
+    arguments: '/p:CollectCoverage=true /p:CoverletOutputFormat=cobertura /p:CoverletOutput=./MyCoverage/'
+    publishTestResults: true
+
+
+- task: PublishCodeCoverageResults@2
+  displayName:
+  inputs:
+   codeCoverageTool: 'Cobertura'
+   summaryFileLocation: '$(Build.SourceDirectory)/**/MyCoverage/coverage.xml'
